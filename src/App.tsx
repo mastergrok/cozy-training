@@ -41,7 +41,7 @@ function Inside({h,me,pick,re,out,keys}:{h:string;me:string;pick:(id:string)=>vo
   if(a==='test')return <Test key={b+w.id} me={w} kind={b==='full'?'full':'quiz'} sess={c?+c:undefined}/>;
   if(a==='essay')return <Essay/>;
   if(a==='drill')return <Drill me={w}/>;
-  const tabs:[string,string,React.ReactNode][]=[['today',t('今天','Aujourd’hui'),Icon.today],['practice',t('練習','Pratiquer'),Icon.practice],['moves',t('動作','Exercices'),Icon.moves],['plan',t('計畫','Plan'),Icon.plan],['progress',t('進度','Progrès'),Icon.progress]],s=syncState();
+  const tabs:[string,string,React.ReactNode][]=[['today',t('今天','Accueil'),Icon.today],['practice',t('練習','Pratiquer'),Icon.practice],['moves',t('動作','Exercices'),Icon.moves],['plan',t('計畫','Plan'),Icon.plan],['progress',t('進度','Progrès'),Icon.progress]],s=syncState();
   return <div className="app"><header className="top"><Link to="today" className="brand"><Logo width={104}/></Link><nav className="tabs" aria-label={t('主選單','Menu')}>{tabs.map(([k,n,i])=><a key={k} href={'#/'+k} aria-current={a===k?'page':undefined}>{i}<span>{n}</span></a>)}</nav><button className="who-chip" onClick={()=>setMenu(true)} aria-haspopup="dialog">{w.n}{Icon.down}</button></header>
     <main id="main" className={'page p-'+a}>{s==='token'&&<p className="warn">{t('進度只存在這支手機：GitHub 金鑰失效了。請管理的人用設定連結換一把新的。','Le suivi reste sur cet appareil : la clé GitHub ne marche plus. Il faut en remettre une avec le lien de configuration.')}</p>}
       {a==='practice'?<Practice me={w}/>:a==='moves'?<Moves me={w}/>:a==='plan'?b?<PlanPage id={b} me={w}/>:<Plan/>:a==='progress'?<Progress me={w} who={b}/>:<Today me={w}/>}</main>
