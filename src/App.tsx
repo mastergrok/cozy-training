@@ -1,5 +1,5 @@
-import {useEffect,useState} from 'react';
-import {C,setContent,type Content,type Path} from './lib/content';
+import {useCallback,useEffect,useState} from 'react';
+import {C,move,setContent,type Content,type Path} from './lib/content';
 import {isFr,setFr,t,tt} from './lib/i18n';
 import {readContent,type Keys} from './lib/repo';
 import {connect,disconnect,flush,keepFresh,pending,pull,pullAll,syncState,useData} from './lib/store';
@@ -12,7 +12,8 @@ import {Today} from './views/Today';
 import {Cards} from './views/Cards';
 import {Essay,Practice,Test} from './views/Practice';
 import {Drill} from './views/Drill';
-import {Moves} from './views/Moves';
+import {MovePage,Moves} from './views/Moves';
+import {FigDefs,OpenMove} from './ui/Fig';
 import {Plan,PlanPage} from './views/Plan';
 import {Progress} from './views/Progress';
 
@@ -34,8 +35,14 @@ export function App(){
   const out=async()=>{await flush();disconnect();setKeys(null);setReady(false);setMe('');location.hash=''};
   return <Inside h={h} me={me} pick={id=>{setMe(id);try{localStorage.setItem(KM,id)}catch{}}} re={re} out={out} keys={keys} setKeys={setKeys}/>}
 
-function Inside({h,me,pick,re,out,keys}:{h:string;me:string;pick:(id:string)=>void;re:()=>void;out:()=>void;keys:Keys;setKeys:(k:Keys)=>void}){
-  useData();const[menu,setMenu]=useState(false),P=people(),w:Person|undefined=me==='guest'?{id:'guest',n:t('訪客','Visiteur'),p:'A'}:P.find(p=>p.id===me),[a='today',b,c]=h.replace(/^#\/?/,'').split('/');
+type In={h:string;me:string;pick:(id:string)=>void;re:()=>void;out:()=>void;keys:Keys;setKeys:(k:Keys)=>void};
+function Inside(p:In){
+  useData();const[mv,setMv]=useState<{id:string;list:string[]}|null>(null),w:Person|undefined=p.me==='guest'?{id:'guest',n:t('訪客','Visiteur'),p:'A'}:people().find(x=>x.id===p.me);
+  const open=useCallback((id:string,list?:string[])=>{if(!move[id])return;history.pushState({cozy:1},'');setMv({id,list:list?.length?list:[id]})},[]);
+  useEffect(()=>{const f=()=>setMv(null);addEventListener('popstate',f);return()=>removeEventListener('popstate',f)},[]);
+  return <OpenMove.Provider value={open}><FigDefs/><Screen {...p} w={w}/>{mv&&w&&<MovePage {...mv} me={w} onClose={()=>history.back()} onGo={id=>setMv({...mv,id})}/>}</OpenMove.Provider>}
+function Screen({h,pick,re,out,keys,w}:In&{w?:Person}){
+  const[menu,setMenu]=useState(false),P=people(),[a='today',b,c]=h.replace(/^#\/?/,'').split('/');
   if(!w)return <Who P={P} pick={id=>{pick(id);go('today')}} re={re}/>;
   if(a==='cards')return <Cards key={b+w.id} me={w} range={b==='all'?'all':b&&b!=='auto'?+b:'auto'} back={b&&b!=='auto'&&b!=='all'?'plan/'+b:'today'}/>;
   if(a==='test')return <Test key={b+w.id} me={w} kind={b==='full'?'full':'quiz'} sess={c?+c:undefined}/>;

@@ -7,6 +7,8 @@ export const Icon={
   moves:<I><circle cx="6.200" cy="5.800" r="2.300"/><path d="M8 9.200l4.200 10.300L22 8.500M9 12.200l6.500-.8"/><path d="M3.500 23h19"/></I>,
   plan:<I><path d="M6.500 4v18"/><circle cx="6.500" cy="7" r="2.200" fill="currentColor"/><circle cx="6.500" cy="19" r="2.200"/><path d="M12 7h10M12 13h7M12 19h10"/></I>,
   progress:<I><path d="M3 18 6 7l3 12 3-12 3 12 3-12 3 12 2-8"/></I>,
+  play:<I><path d="M9 6.200v13.600a.8.8 0 0 0 1.200.7l10.600-6.800a.8.8 0 0 0 0-1.400L10.200 5.500A.8.8 0 0 0 9 6.200z" fill="currentColor"/></I>,
+  pause:<I><path d="M9.500 6v14M16.500 6v14" strokeWidth="4"/></I>,
   close:<I><path d="M6 6l14 14M20 6 6 20"/></I>,
   back:<I><path d="M16 5l-8 8 8 8"/></I>,
   next:<I><path d="M10 5l8 8-8 8"/></I>,
