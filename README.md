@@ -21,6 +21,12 @@ Sur le site : appuyer sur son prénom, puis « Changer l'identifiant ou le mot d
 4. `python3 tools/fonts.py` si de nouveaux caractères chinois apparaissent, puis `npm run build`.
 5. Publier le dossier `dist` sur la branche `gh-pages`.
 
+Dans `content.json` : `cards` (cartes), `moves` (exercices), `figs` (poses des dessins, une par exercice), `mus` (muscles), `gear` (appareils et pièces), `sess` (séances).
+
 `.key` et `content/` ne doivent jamais être publiés.
+
+## Les dessins
+
+Tout est dessiné par le code, sans image : le personnage et les exercices (`src/fig/body.ts`, `gear.ts`, `scene.ts`), les muscles (`src/fig/anatomy.ts`), les appareils pièce par pièce (`src/fig/parts.ts`).
 
 Police des titres : Huninn, licence SIL Open Font (`assets/OFL.txt`).
