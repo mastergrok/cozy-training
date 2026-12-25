@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.key
+content/
+assets/Huninn.ttf
+assets/*.npy
+assets/*.png
