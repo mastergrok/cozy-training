@@ -437,4 +437,7 @@ html[lang=fr] .line-up{--c:76px}
 .set svg{color:var(--sunk);flex:none;width:22px}
 .sync{border-top:1px solid var(--line);padding-top:14px}
 @media(min-width:700px){.sheet{margin:auto;width:520px;border-radius:26px}.sheet-in{padding:24px 32px 32px}}
+/* 大螢幕 */
+@media(min-width:1200px){.p-practice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px;align-items:start}.p-practice>.title,.p-practice>.resume,.p-practice>.warn{grid-column:1/-1}.p-practice .menu,.p-practice .looks{max-width:none}.p-practice .looks{position:sticky;top:28px}.p-practice .looks ul{grid-template-columns:1fr;gap:16px}.p-practice .looks a{grid-template:1fr 1fr/minmax(0,1fr) minmax(0,1fr);gap:0 24px}.p-practice .looks .fig{grid-row:1/3;aspect-ratio:3/2;margin:0}.p-practice .looks h3{align-self:end;font-size:22px}.p-practice .looks .soft{font-size:16px}}
+@media(min-width:1500px){.page{max-width:1440px;margin-left:calc(216px + max(0px,(100vw - 1656px)/2))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
