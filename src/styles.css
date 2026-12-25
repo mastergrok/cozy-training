@@ -341,7 +341,7 @@ figcaption .goal i{border:6px solid transparent;border-top:0;border-bottom:9px s
 .stage.see{aspect-ratio:3/2;cursor:default;touch-action:manipulation;overflow:hidden}.stage.see.tap{aspect-ratio:1;max-height:56svh;justify-self:center;width:100%}
 .look .opts{margin:0;gap:8px}.look .opts button{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding:11px 16px;min-height:52px;background:var(--paper)}
 .look .opts .yes{background:#E6F0E6}.look .opts .no{background:#FBE6E0}
-.look .opts.duo{grid-template-columns:1fr 1fr}.look .duo button{display:grid;align-content:center;font-size:17px}.look .duo .en{font-size:14px}
+.look .opts.duo{grid-template-columns:1fr 1fr}.look .duo button{display:grid;align-content:center;font-size:17px;hyphens:auto;-webkit-hyphens:auto}.look .duo .en{font-size:14px}
 .tip-box{display:grid;gap:2px;line-height:1.55}.tip-box p:first-child{font-weight:600}
 .missed{display:grid;gap:18px;margin-top:16px}.missed li{display:grid;grid-template-columns:128px 1fr;gap:16px;align-items:start}.missed h2{font-size:19px;margin:0}.missed .stage{box-shadow:none;border-radius:16px;padding:4px;cursor:default}.missed .fig{border-radius:16px;background:var(--paper)}.missed .pic{display:block;width:100%;min-height:0}
 .quiz-me{margin-top:14px;background:var(--paper)}
@@ -351,6 +351,7 @@ figcaption .goal i{border:6px solid transparent;border-top:0;border-bottom:9px s
 /* 計畫 */
 html[lang=fr]{--text:system-ui,-apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif}
 html[lang=fr] .line-up{--c:76px}
+@media(max-width:480px){html[lang=fr] .map-top .seg button{font-size:15px;padding-inline:8px}}
 .line-up{position:relative;max-width:760px}
 .line-up a,.line-up li>div{display:grid;grid-template-columns:var(--c,52px) 20px 1fr;gap:12px;padding:0 0 20px;text-decoration:none;color:inherit;position:relative}
 .line-up li:not(:last-child)>a::before{content:"";position:absolute;left:calc(var(--c,52px) + 20px);top:16px;bottom:-14px;width:4px;background:#DDB98C;border-radius:2px}
