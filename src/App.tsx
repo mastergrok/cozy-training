@@ -12,7 +12,8 @@ import {Today} from './views/Today';
 import {Cards} from './views/Cards';
 import {Essay,Practice,Test} from './views/Practice';
 import {Drill} from './views/Drill';
-import {MovePage,Moves} from './views/Moves';
+import {Look,type Kind} from './views/Look';
+import {Atlas,MovePage} from './views/Moves';
 import {FigDefs,OpenMove} from './ui/Fig';
 import {Plan,PlanPage} from './views/Plan';
 import {Progress} from './views/Progress';
@@ -48,10 +49,11 @@ function Screen({h,pick,re,out,keys,w}:In&{w?:Person}){
   if(a==='test')return <Test key={b+w.id} me={w} kind={b==='full'?'full':'quiz'} sess={c?+c:undefined}/>;
   if(a==='essay')return <Essay/>;
   if(a==='drill')return <Drill me={w}/>;
-  const tabs:[string,string,React.ReactNode][]=[['today',t('今天','Accueil'),Icon.today],['practice',t('練習','Pratiquer'),Icon.practice],['moves',t('動作','Exercices'),Icon.moves],['plan',t('計畫','Plan'),Icon.plan],['progress',t('進度','Progrès'),Icon.progress]],s=syncState();
+  if(a==='look')return <Look key={b+w.id} me={w} kind={b==='mus'||b==='gear'?b:'fig' as Kind} range={c||'auto'}/>;
+  const tabs:[string,string,React.ReactNode][]=[['today',t('今天','Accueil'),Icon.today],['practice',t('練習','Pratiquer'),Icon.practice],['moves',t('圖鑑','Atlas'),Icon.moves],['plan',t('計畫','Plan'),Icon.plan],['progress',t('進度','Progrès'),Icon.progress]],s=syncState();
   return <div className="app"><header className="top"><Link to="today" className="brand"><Logo width={104}/></Link><nav className="tabs" aria-label={t('主選單','Menu')}>{tabs.map(([k,n,i])=><a key={k} href={'#/'+k} aria-current={a===k?'page':undefined}>{i}<span>{n}</span></a>)}</nav><button className="who-chip" onClick={()=>setMenu(true)} aria-haspopup="dialog">{w.n}{Icon.down}</button></header>
     <main id="main" className={'page p-'+a}>{s==='token'&&<p className="warn">{t('進度只存在這支手機：GitHub 金鑰失效了。請管理的人用設定連結換一把新的。','Le suivi reste sur cet appareil : la clé GitHub ne marche plus. Il faut en remettre une avec le lien de configuration.')}</p>}
-      {a==='practice'?<Practice me={w}/>:a==='moves'?<Moves me={w}/>:a==='plan'?b?<PlanPage id={b} me={w}/>:<Plan/>:a==='progress'?<Progress me={w} who={b}/>:<Today me={w}/>}</main>
+      {a==='practice'?<Practice me={w}/>:a==='moves'?<Atlas me={w} tab={b}/>:a==='plan'?b?<PlanPage id={b} me={w}/>:<Plan/>:a==='progress'?<Progress me={w} who={b}/>:<Today me={w}/>}</main>
     {menu&&<Settings w={w} P={P} keys={keys} close={()=>setMenu(false)} re={re} out={out} change={()=>{setMenu(false);pick('')}}/>}</div>}
 
 function Who({P,pick,re}:{P:Person[];pick:(id:string)=>void;re:()=>void}){

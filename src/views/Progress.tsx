@@ -6,6 +6,7 @@ import {get,put} from '../lib/store';
 import {Bar,Coil} from '../ui/Reformer';
 import {Link,Seg,Sheet} from '../ui/bits';
 import {Spring} from './Today';
+import {last,type Kind} from './Look';
 
 type Dot={d:string;v:number;big:boolean;tip:string};
 function Chart({dots,max,goals,label,unit}:{dots:Dot[];max:number;goals:[string,string,number][];label:string;unit:string}){
@@ -46,7 +47,8 @@ export function Progress({me,who}:{me:Person;who?:string}){
     {all?<All/>:<div className="prog"><section className="wide"><Spring me={w}/></section>
       <section><h2>{t('每天的卡片','Les cartes au quotidien')}</h2><CAL w={w.id}/><p className="soft">{st>1?t(`連續 ${st} 天。`,`${st} jours d’affilée. `):''}{t('實心是做滿 12 張，空心是只做了幾張。','Plein : 12 cartes faites. Cerclé : quelques-unes.')}</p>
         {W.length>0&&<><h3>{t('最弱的講義','Modules les plus faibles')}</h3><ul className="plain">{W.map(x=><li key={x.m}><span>{mod(x.m)}</span><span>{t(`答對 ${Math.round(x.r*100)}%`,`${Math.round(x.r*100)} % de bonnes réponses`)}</span></li>)}</ul></>}
-        <h3>{t('動作','Exercices')}</h3><ul className="plain">{[t('會做','Je le fais'),t('會教','Je l’enseigne'),t('會改','Je l’adapte')].map((x,i)=><li key={x}><span>{x}</span><span className="num">{n[i]}/{tot}</span></li>)}</ul></section>
+        <h3>{t('動作','Exercices')}</h3><ul className="plain">{[t('會做','Je le fais'),t('會教','Je l’enseigne'),t('會改','Je l’adapte')].map((x,i)=><li key={x}><span>{x}</span><span className="num">{n[i]}/{tot}</span></li>)}</ul>
+        {(['fig','mus','gear'] as Kind[]).some(k=>last(w.id,k))&&<><h3>{t('看圖練習，最近一次','En images, dernier résultat')}</h3><ul className="plain">{([['fig',t('認動作','L’exercice')],['mus',t('找肌肉','Le muscle')],['gear',t('認器材','La pièce')]] as [Kind,string][]).map(([k,l])=>{const s=last(w.id,k);return <li key={k}><span>{l}</span><span className="num">{s?s.s+'%':'–'}</span></li>})}</ul></>}</section>
       <div className="col"><section><h2>{t('筆試','Écrit')}</h2><Chart label={t(`${w.n} 的筆試成績`,`Résultats de ${w.n} à l’écrit`)} max={100} unit="%" goals={[['2027-01-01','2027-06-20',70],['2027-06-20','2027-12-05',85]]} dots={T.map(x=>({d:x.d,v:x.s,big:x.k==='full',tip:`${dShort(x.d)} ${x.k==='full'?t('全真筆試','Écrit complet'):t('小考','Quiz')} ${x.s}%`}))}/><p className="soft">{T.length?t('實心是全真筆試，空心是小考。','Plein : écrit complet. Vide : quiz.'):t('還沒有成績。1/17 的起點測驗是第一個點。','Pas encore de résultat. Le test du 17 janvier sera le premier point.')}</p></section>
       <section><h2>{t('術科','Pratique')}</h2><Chart label={t(`${w.n} 的術科成績`,`Résultats de ${w.n} en pratique`)} max={30} unit="" goals={[['2027-01-01','2027-06-20',20],['2027-06-20','2027-12-05',24]]} dots={Q.map(x=>({d:x.d,v:x.sum,big:true,tip:`${dShort(x.d)} ${x.sum}/30`}))}/>{!Q.length&&<p className="soft">{t('還沒有成績。在「抽動作，打分數」打完 6 項就會出現。','Pas encore de résultat. Note les 6 critères dans « Tirage et notation ».')}</p>}</section></div>
       <section className="hours"><h2>{t('時數','Heures')}</h2><p className="soft">{t(`路線 ${w.p}，${tt(C.paths[w.p].t)}。9/30 前全部完成。`,`Parcours ${w.p}, ${tt(C.paths[w.p].t)}. Tout est fini au 30/09.`)}</p>

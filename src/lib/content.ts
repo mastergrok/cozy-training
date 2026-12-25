@@ -1,17 +1,21 @@
 import type {Two} from './i18n';
 import type {Spec} from '../fig/scene';
+import type {Gear} from '../fig/parts';
 import {isFr,t,tt} from './i18n';
 export type Path='A'|'B';
 export type Card={id:string;b:number;m:string;p:number;z:string;e:string;o?:string[][];a:string;ae:string;mus?:1};
-export type Move={id:string;m:string;z:string;e:string;l:number;f:string};
+export type Move={id:string;m:string;z:string;e:string;l:number;f:string;g:string};
+export type Muscle={k:string;c:string;z:string;e:string;a:string;ae:string};
+export type Piece={k:string;z:string;e:string;f:string;t:Two;s:string;sw?:string[][];tag?:string[][]};
+export type Machine={k:Gear;z:string;e:string;f:string;t:Two;P:Piece[]};
 export type Sess={n:number;d:string;m?:1;t:Two;r:[string,number,number][];p:number;flow?:string[][];top?:[string,string,string,number,number][];mv?:string[];mvA?:string[];mvB?:Two;task?:Two;bring?:Two;pass:Two};
 export type Week={id:string;n:number;m:number;t:Two;h:Two;cat?:Cat};
 export type Cat='self'|'obs'|'teach';
 export type App='mat'|'ref'|'cad'|'cha'|'bar';
-export type Content={cards:Card[];moves:Move[];figs:Record<string,Spec>;cases:string[][];essays:[string,string,string[]][];mods:Record<string,string[]>;sess:Sess[];flow:string[][];roles:string[][];tasks:string[][];ask:string[][];exam:string[][];gates:string[][];hours:Record<App,[number,number,number]>;hoursOff:Record<Path,number[]>;links:Record<string,string>;err:(string|number)[][];week:Week[];rota:Record<Path,App[]>;app:Record<App,Two>;cat:Record<Cat,Two>;paths:Record<Path,{t:Two;c:Two}>;notes:Record<string,Two>;crit:string[][];team:{id:string;n:string;p:Path}[]};
+export type Content={cards:Card[];moves:Move[];figs:Record<string,Spec>;mus:Muscle[];gear:Machine[];cases:string[][];essays:[string,string,string[]][];mods:Record<string,string[]>;sess:Sess[];flow:string[][];roles:string[][];tasks:string[][];ask:string[][];exam:string[][];gates:string[][];hours:Record<App,[number,number,number]>;hoursOff:Record<Path,number[]>;links:Record<string,string>;err:(string|number)[][];week:Week[];rota:Record<Path,App[]>;app:Record<App,Two>;cat:Record<Cat,Two>;paths:Record<Path,{t:Two;c:Two}>;notes:Record<string,Two>;crit:string[][];team:{id:string;n:string;p:Path}[]};
 export let C:Content;
-export let card:Record<string,Card>={},move:Record<string,Move>={};
-export function setContent(c:Content){C=c;card=Object.fromEntries(c.cards.map(x=>[x.id,x]));move=Object.fromEntries(c.moves.map(x=>[x.id,x]))}
+export let card:Record<string,Card>={},move:Record<string,Move>={},muscle:Record<string,Muscle>={},ofCard:Record<string,Muscle>={};
+export function setContent(c:Content){C=c;card=Object.fromEntries(c.cards.map(x=>[x.id,x]));move=Object.fromEntries(c.moves.map(x=>[x.id,x]));muscle=Object.fromEntries(c.mus.map(x=>[x.k,x]));ofCard=Object.fromEntries(c.mus.map(x=>[x.c,x]))}
 export const CATS:Cat[]=['self','obs','teach'];
 export const appsOf=(p:Path):App[]=>p==='A'?['mat','ref','cad','cha','bar']:['mat','ref'];
 const onlyA=(m:string)=>m==='TT'||m==='CH'||m==='BA';
@@ -22,6 +26,10 @@ export const level=(l:number)=>[t('初級','Débutant'),t('中級','Intermédiai
 export const src=(c:Card)=>c.m==='HB'?t('通用常識，請用紙本手冊核對','Connaissance générale, à vérifier dans le manuel'):`${mod(c.m)} ${t(`第 ${c.p} 頁`,`p. ${c.p}`)}`;
 // Nom principal et second nom, selon la langue
 export const names=(m:{z:string;e:string}):[string,string]=>isFr()?[m.e,m.z]:[m.z,m.e];
+export const focus=(m:Move)=>t(m.f,m.g);
+// Appareils et pièces : nom français en français, anglais en second
+export const gname=(m:{z:string;e:string;f:string}):[string,string]=>isFr()?[m.f,m.e===m.f?m.z:m.e]:[m.z,m.e];
+export const psrc=(s:string)=>s==='m'?t('Balanced Body 說明書','Manuel Balanced Body'):s==='g'?t('通用常識，請用紙本手冊核對','Connaissance générale, à vérifier dans le manuel'):`${mod(s.slice(0,2))} ${t(`第 ${s.slice(2)} 頁`,`p. ${s.slice(2)}`)}`;
 export const glue=(s:string)=>s.replace(/ /g,'\u00a0').replace(/–/g,'–\u2060');
 export const pages=(r:[string,number,number][])=>r.map(([m,a,b])=>glue(`${mod(m)} ${t(`第 ${a}–${b} 頁`,`p. ${a} à ${b}`)}`)).join(t('、',', '));
 // 日期

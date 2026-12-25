@@ -3,7 +3,12 @@ import {C,card,mod,block,src} from '../lib/content';
 import {t} from '../lib/i18n';
 import {deck,mark,paper,tally,tests,uid,pf,type Paper,type Person,type Range,pool} from '../lib/study';
 import {flush,put} from '../lib/store';
-import {Focus,Icon,Link,go} from '../ui/bits';
+import {Focus,Icon,Link,Seg,go} from '../ui/bits';
+import {Body} from '../ui/Body';
+import {ZONE} from '../fig/anatomy';
+import {GearPic} from '../ui/Gear';
+import {Still} from '../ui/Fig';
+import {last as score,type Kind} from './Look';
 import {rangeName} from './Cards';
 
 const KT='cozy.test';
@@ -11,15 +16,18 @@ export const loadPaper=(me:Person):Paper|null=>{try{const p=JSON.parse(localStor
 const keep=(p:Paper|null)=>{try{p?localStorage.setItem(KT,JSON.stringify(p)):localStorage.removeItem(KT)}catch{}};
 
 export function Practice({me}:{me:Person}){
-  const[r,setR]=useState<Range>('auto'),on=loadPaper(me),last=tests(me.id).filter(x=>x.k==='full').slice(-1)[0];
+  const[r,setR]=useState<Range>('auto'),[all,setAll]=useState(false),on=loadPaper(me),last=tests(me.id).filter(x=>x.k==='full').slice(-1)[0];
   const rows:[string,string,string,string,string][]=[
     ['12',t('張','cartes'),t('卡片','Cartes'),t('答錯的馬上再出現，記住的隔 1、3、7、16、35 天再考','Une erreur revient aussitôt, une réussite revient après 1, 3, 7, 16 puis 35 jours'),'cards/'+r],
     ['15',t('題','questions'),t('小考','Quiz'),t('10 題這個月，5 題以前的。目標 80%','10 sur le mois, 5 sur les précédents. Objectif 80 %'),'test/quiz'],
     ['30',t('題','questions'),t('全真筆試','Écrit complet'),last?t(`60 分鐘。上次 ${last.s}%`,`60 minutes. Dernier résultat : ${last.s} %`):t('60 分鐘，不看講義，全部範圍','60 minutes, sans les PDF, tout le programme'),'test/full'],
     ['1',t('題','sujet'),t('申論','Rédaction'),t('寫 10 分鐘，再對照重點','10 minutes d’écriture, puis les points attendus'),'essay'],
     ['3',t('個','exercices'),t('抽動作，打分數','Tirage et notation'),t('一位客戶、三個動作、六項評分，存到考生的紀錄','Un client, trois exercices, six critères. La note va dans le suivi de la candidate'),'drill']];
+  const pic=C.moves.find(m=>m.m==='M2'&&m.e==='Teaser')!.id,looks:[Kind,string,React.ReactNode][]=[['fig',t('認動作','L’exercice'),<Still id={pic}/>],['mus',t('找肌肉','Le muscle'),<span className="fig"><Body v="f" l={1} zone={ZONE.trunk} on="pec_maj"/></span>],['gear',t('認器材','La pièce'),<span className="fig"><GearPic g="rf"/></span>]];
   return <><h1 className="title">{t('練習','S’entraîner')}</h1>
     {on&&<div className="resume"><p>{on.done?t('有一份考卷還沒批改完','Une copie reste à corriger'):t('有一份考卷還沒寫完','Un test est en cours')}</p><button className="go" onClick={()=>go('test/'+on.kind)}>{t('繼續','Reprendre')}</button></div>}
+    <section className="looks"><header><h2>{t('看圖練習','En images')}</h2><Seg label={t('範圍','Programme')} value={all?1:0} onChange={v=>setAll(!!v)} options={[[0,t('跟著進度','Vu jusqu’ici')],[1,t('全部','Tout')]]}/></header>
+      <ul>{looks.map(([k,n,p])=>{const s=score(me.id,k);return <li key={k}><Link to={`look/${k}/${all?'all':'auto'}`}>{p}<h3>{n}</h3><span className="soft">{s?t(`上次 ${s.s}%`,`Dernier : ${s.s} %`):t('10 題','10 questions')}</span></Link></li>})}</ul></section>
     <ul className="menu">{rows.map(([n,u,h,p,to],i)=><li key={h}><Link to={to}><span className="n"><b>{n}</b>{u}</span><span className="x"><h2>{h}</h2><p>{p}</p></span></Link>{i===0&&<label className="pickr"><span className="sr">{t('卡片範圍','Cartes à réviser')}</span><select value={String(r)} onChange={e=>{const v=e.target.value;setR(v==='auto'||v==='all'?v:+v)}}>{(['auto',2,3,4,5,6,7,8,9,10,'all'] as Range[]).map(x=><option key={x} value={x}>{rangeName(x)}{t(`（${pool(me.p,x).length}）`,` (${pool(me.p,x).length})`)}</option>)}</select></label>}</li>)}</ul></>}
 
 const mmss=(s:number)=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;

@@ -1,9 +1,10 @@
 import {useEffect,useMemo,useState} from 'react';
-import {C,card,src} from '../lib/content';
+import {C,card,ofCard,src} from '../lib/content';
 import {t,tt} from '../lib/i18n';
 import {DAY,boxOf,deal,doneToday,lvl,rate,shuffle,type Person,type Range} from '../lib/study';
 import {flush} from '../lib/store';
 import {Focus,go} from '../ui/bits';
+import {MusclePic} from '../ui/Body';
 import {SPRING} from '../ui/Reformer';
 import {Spring,levels} from './Today';
 
@@ -20,7 +21,7 @@ export function Cards({me,range,back}:{me:Person;range:Range;back:string}){
   return <Focus onClose={quit} mid={<span className="steps" role="img" aria-label={`${ok}/${size}`}>{Array.from({length:size},(_,i)=><i key={i} className={i<ok?'on':''}/>)}</span>} right={<span className="num">{ok+1}/{size}</span>}
     foot={!open?c.o?null:<button className="go" onClick={()=>setOpen(true)}>{t('看答案','Voir la réponse')}</button>:!right?<button className="go" onClick={()=>grade(0)}>{t('下一張','Carte suivante')}</button>:<div className={c.o?'rate two':'rate'}>{!c.o&&<button onClick={()=>grade(0)}>{t('不會','Je ne savais pas')}</button>}<button onClick={()=>grade(1)}>{c.o?t('用猜的','Au hasard'):t('有點難','Difficile')}</button><button className="go" onClick={()=>grade(2)}>{t('會了','Je savais')}</button></div>}>
     <article className="flash" key={q[0]+again}><header><span>{src(c)}</span><span className="lv" title={l?levels()[l-1]:''}><i style={{background:l?SPRING[l-1]:'transparent'}}/>{l?levels()[l-1].split(t('，',', '))[0]:t('新卡片','Nouvelle')}</span></header>
-      <h1>{c.z}</h1><p className="en" lang="en">{c.e}</p>
+      {ofCard[c.id]&&<div className="fig wide"><MusclePic k={ofCard[c.id].k}/></div>}<h1>{c.z}</h1><p className="en" lang="en">{c.e}</p>
       {c.o&&<div className="opts">{ord.map(i=><button key={i} disabled={open} className={open?i===0?'yes':i===pick?'no':'dim':''} onClick={()=>{setPick(i);setOpen(true)}}>{c.o![i][0]}{c.o![i][1]&&<span className="en" lang="en">{c.o![i][1]}</span>}</button>)}</div>}
       {open&&<div className="ans" role="status">{c.o&&<p className={right?'ok':'bad'}>{right?t('答對了','Juste'):t('答錯了，等一下再考一次','Faux, la carte revient dans un instant')}</p>}{c.a&&<p>{c.a}</p>}{c.ae&&<p className="en" lang="en">{c.ae}</p>}</div>}
     </article></Focus>}

@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {C,level,mod,move,today} from '../lib/content';
+import {C,focus,level,mod,move,today} from '../lib/content';
 import {t,tt} from '../lib/i18n';
 import {drawThree,people,pf,uid,type Person} from '../lib/study';
 import {flush,put} from '../lib/store';
@@ -23,7 +23,7 @@ export function Drill({me}:{me:Person}){
       <Seg label={t('級別','Niveau')} value={d.max} onChange={v=>up({max:v,...draw(d.who,v)})} options={[[2,t('初級到中級','Jusqu’à intermédiaire')],[4,t('全部級別','Tous niveaux')]]}/>
       <Seg label={t('時間','Durée')} value={d.len} onChange={v=>up({len:v,left:v*60,run:0})} options={[15,20,25,50].map(m=>[m,t(`${m} 分`,`${m} min`)] as [number,string])}/></div>
       <div className="client"><h1>{c[0]}</h1><p className="en" lang="en">{c[1]}</p>{d.see&&<p className="hint">{c[2]}<span className="en" lang="en">{c[3]}</span></p>}</div>
-      <ol className="three">{d.mv.map(i=>{const m=move[i];return <li key={i} className={d.see?'see':''}>{d.see&&<button className="pic" onClick={()=>open(i,d.mv)} aria-label={t(`看 ${m.z} 的動畫`,`Voir ${m.e}`)}><Still id={i}/></button>}<div><span className="soft">{t(`${mod(m.m)}，${level(m.l)}`,`${mod(m.m)}, ${level(m.l).toLowerCase()}`)}</span><h2>{m.z}</h2><p className="en" lang="en">{m.e}</p>{d.see&&<p>{t('重點：','À observer : ')}{m.f}</p>}</div></li>})}</ol>
+      <ol className="three">{d.mv.map(i=>{const m=move[i];return <li key={i} className={d.see?'see':''}>{d.see&&<button className="pic" onClick={()=>open(i,d.mv)} aria-label={t(`看 ${m.z} 的動畫`,`Voir ${m.e}`)}><Still id={i}/></button>}<div><span className="soft">{t(`${mod(m.m)}，${level(m.l)}`,`${mod(m.m)}, ${level(m.l).toLowerCase()}`)}</span><h2>{m.z}</h2><p className="en" lang="en">{m.e}</p>{d.see&&<p>{t('重點：','Travaille : ')}{focus(m)}</p>}</div></li>})}</ol>
       <div className="acts"><button onClick={()=>up(draw(d.who,d.max))}>{t('重新抽','Nouveau tirage')}</button><button onClick={()=>up({see:!d.see})}>{d.see?t('藏起提示','Masquer les conseils'):t('看提示','Voir les conseils')}</button></div>{d.see&&<p className="note">{tt(C.notes.case)}</p>}</section>
     <section className="crit"><h2>{t('評分','Notation')}<span className="num">{sum}<small>/30</small></span></h2><p className="soft">{t('0 沒做，1 有危險或做錯，3 可以，5 考試水準。目標 24 分。','0 non fait, 1 dangereux ou faux, 3 correct, 5 niveau examen. Objectif 24.')}</p>
       {C.crit.map((r,i)=><fieldset key={i}><legend>{t(r[0],r[1])}</legend><p className="soft">{t(r[2],r[3])}</p><div className="pts">{[0,1,2,3,4,5].map(v=><button key={v} type="button" aria-pressed={d.pts[i]===v} onClick={()=>up({pts:d.pts.map((x,j)=>j===i?v:x)})}>{v}</button>)}</div></fieldset>)}
